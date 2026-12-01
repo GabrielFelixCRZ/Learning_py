@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Classificação de resíduos</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main id="result" aria-live="polite">
+    <h1 id="label">Aguardando câmera</h1>
+  </main>
+  <script>
+    async function updateResult() {
+      try {
+        const response = await fetch('/api/result', { cache: 'no-store' });
+        const result = await response.json();
+        document.getElementById('label').textContent = result.label;
+        document.body.style.backgroundColor = result.color;
+      } catch (_) {
+        document.getElementById('label').textContent = 'Servidor indisponível';
+      }
+    }
+    updateResult();
+    setInterval(updateResult, 700);
+  </script>
+</body>
+</html>
